@@ -128,6 +128,68 @@ class WritingUpstreamIntegrationTests(unittest.TestCase):
         self.assertIn("同库异题隔离", obsidian)
         self.assertIn("## 二、正文—原文实质忠实度核查", audit)
 
+    def test_v161_and_v17_integration_and_downstream_contracts(self) -> None:
+        writing = ROOT / "law-paper-writing"
+        skill_text = (writing / "SKILL.md").read_text(encoding="utf-8")
+        diagnostics = (writing / "references/argumentation-diagnostics.md").read_text(encoding="utf-8")
+        citation = (writing / "references/citation-integrity.md").read_text(encoding="utf-8")
+        format_legal = (writing / "references/citation-format-legal.md").read_text(encoding="utf-8")
+        evidence = (writing / "references/evidence-and-legal-validity.md").read_text(encoding="utf-8")
+        prose = (writing / "references/legal-prose.md").read_text(encoding="utf-8")
+        obsidian = (writing / "references/obsidian-knowledge-base.md").read_text(encoding="utf-8")
+        workflow = (writing / "references/workflow.md").read_text(encoding="utf-8")
+        empirical = (writing / "references/empirical-case-research.md").read_text(encoding="utf-8")
+        docx_prod = (writing / "references/docx-production.md").read_text(encoding="utf-8")
+        examples = (writing / "assets/examples/legal-prose-examples.md").read_text(encoding="utf-8")
+        audit = (writing / "assets/templates/citation-audit.md").read_text(encoding="utf-8")
+        checklist = (writing / "assets/templates/submission-checklist.md").read_text(encoding="utf-8")
+        fidelity = (writing / "evals/citation-fidelity-cases.md").read_text(encoding="utf-8")
+        pressure = (writing / "evals/pressure-tests.md").read_text(encoding="utf-8")
+        trace_cases_path = writing / "evals/ai-writing-trace-cases.md"
+        lint_script_path = writing / "scripts/ai_trace_lint.py"
+
+        self.assertTrue(trace_cases_path.is_file())
+        self.assertTrue(lint_script_path.is_file())
+        trace_cases = trace_cases_path.read_text(encoding="utf-8")
+
+        for idx in range(1, 17):
+            self.assertIn(f"## C{idx} ", fidelity)
+        for idx in range(1, 11):
+            self.assertIn(f"## T{idx} ", trace_cases)
+        self.assertIn("（C1—C16）", pressure)
+        self.assertIn("ai-writing-trace-cases.md", pressure)
+        self.assertIn("（T1—T10）", pressure)
+
+        for marker in ("著作—案例—论文—法规与统计", "二级整理材料", "本文主张", "右边界", "ai_trace_lint.py"):
+            self.assertIn(marker, skill_text)
+        for marker in ("讲谱系与断裂点", "只提示方向而缺乏实质区分", "建议的落实形态按依据分三种", "方法或结果章节"):
+            self.assertIn(marker, diagnostics)
+        for marker in (
+            "引注标号紧贴引用右边界",
+            "严禁将原作者综述",
+            "展开或核查“前注 n”",
+            "](citation-format-chinese.md) 第48条",
+            "](citation-format-legal.md) 第71条",
+            "程序研究与改判机制例外",
+        ):
+            self.assertIn(marker, citation)
+        self.assertIn("构成本文核心解释对象或关键推理依据的重要法条", format_legal)
+        self.assertIn("法院实际适用的条文、裁判真正处理的争点", evidence)
+        self.assertIn("来源真实可核（`VERIFIED`）不等于具有论证支撑力", evidence)
+        for marker in ("删词检验法", "换词测试", "](citation-format-legal.md) 第70条", "用户已确认中文序数体例", "ai_trace_lint.py"):
+            self.assertIn(marker, prose)
+        self.assertIn("## 多份资料库与自建分析笔记", obsidian)
+        self.assertIn("concepts/", obsidian)
+        self.assertIn("## 任务路由与人机边界", workflow)
+        self.assertIn("「三读—两步隔离—三查」", workflow)
+        self.assertIn("规范条款对应与原件分层", empirical)
+        self.assertIn("右边界", docx_prod)
+        self.assertIn("## 例四：", examples)
+        self.assertIn("## 例五：", examples)
+        self.assertIn("引注符号紧贴所引法条或文献内容的右边界", audit)
+        self.assertIn("适用引注体例", audit)
+        self.assertIn("两步隔离及产出后三查", checklist)
+
 
 if __name__ == "__main__":
     unittest.main()

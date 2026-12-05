@@ -6,7 +6,7 @@
 
 > 宿主适配：同一份技能正文面向 Codex、Hermes、Devin（CLI / Desktop）、Google Antigravity、DeepSeek Harness 等支持标准 `SKILL.md` 的代理宿主，实际读图、转录与文件操作能力由宿主提供。各宿主的安装路径、工具对应与预检差异集中在每个技能的 `references/host-adapters.md`；运行时元数据分别放在 `SKILL.md`（通用 frontmatter）、`agents/openai.yaml`（Codex）中。
 
-[快速选择](#先从这里开始) · [本次更新](#当前源码更新) · [版本记录](#2026-11-更新内容) · [安装](#安装) · [自动更新](#自动更新) · [验证与排错](#验证与排错) · [开发验证](#开发验证) · [历史与来源](docs/README.md)
+[快速选择](#先从这里开始) · [本次更新](#当前源码更新) · [版本记录](#2026-12-更新内容) · [安装](#安装) · [自动更新](#自动更新) · [验证与排错](#验证与排错) · [开发验证](#开发验证) · [历史与来源](docs/README.md)
 
 <p align="center">
   <img src="law-paper-writing/assets/readme/paper-banner.jpg" alt="法学学术研究、知识库审计与论文写作技能包" width="100%">
@@ -26,17 +26,21 @@
 
 | 技能 | 版本 | 适合什么时候用 | 核心能力 |
 |---|---:|---|---|
-| [`law-paper-writing`](law-paper-writing/) | **v2611.27** | 选题、研究、起草、修订、审核或期刊适配 | 七种任务模式、五项硬门禁、按命题类型检查论证、正文表达与作者声音、材料边界、实证材料细则、期刊适配、DOCX 真实脚注 |
-| [`legal-research-wiki`](legal-research-wiki/) | **v2611.27** | 新建、扩充或重新整理研究库 | 研究思路先行、范围优先摄入、PDF/DOCX/图片/音频摄入、法规范分层、论文—案例双轨关联、研究设计层、六维质量门禁、闭世界查询 |
-| [`legal-wiki-audit-repair`](legal-wiki-audit-repair/) | **v2611.27** | 已有 Wiki 出现死链、字段缺失、批量操作或技能包更新需求 | AUDIT_ONLY、P0—P3 分级、备份/DRY_RUN、小批修复、模板化检测、每日检修与迭代、七项深检脚本（含法学专项） |
+| [`law-paper-writing`](law-paper-writing/) | **v2612.5** | 选题、研究、起草、修订、审核或期刊适配 | 七种任务模式、五项硬门禁、按命题类型检查论证、正文表达与作者声音、材料边界、实证材料细则、期刊适配、DOCX 真实脚注 |
+| [`legal-research-wiki`](legal-research-wiki/) | **v2612.5** | 新建、扩充或重新整理研究库 | 研究思路先行、范围优先摄入、PDF/DOCX/图片/音频摄入、法规范分层、论文—案例双轨关联、研究设计层、六维质量门禁、闭世界查询 |
+| [`legal-wiki-audit-repair`](legal-wiki-audit-repair/) | **v2612.5** | 已有 Wiki 出现死链、字段缺失、批量操作或技能包更新需求 | AUDIT_ONLY、P0—P3 分级、备份/DRY_RUN、小批修复、模板化检测、每日检修与迭代、七项深检脚本（含法学专项） |
 
 <a id="未发布改动"></a>
 
 ## 当前源码更新
 
-**v2611.27（2026-11-27）**：写作技能 `law-paper-writing` 从上游 **v1.5** 增量同步至 **v1.6**（提交 `9e6507a`），新增正文—原文实质忠实度逆向核查、法条与条约四查、典型案例“裁判结果”与“典型意义”区分、转引多组样本分母隔离、检索摘要 `LEAD_ONLY` 边界、改稿压缩防失真与结构性去 AI 套话规则及 C1—C12 合成评估场景；保留本包 DOCX 真实脚注、实证细则、知识库溯源、多宿主适配与引注 7 分册结构。`legal-research-wiki` 与 `legal-wiki-audit-repair` 业务规则与脚本保持 v2611.13 不变，仅随包同步版本号与文件锁。详见[本版说明](docs/release-v2611.27.md)与[上游 v1.6 整合说明](docs/upstream-integration-v2611.27.md)（此前 17 项建库与审计优化见 [2026-11 非写作更新说明](docs/nonwriting-updates-2026-11.md)）。
+**v2612.5（2026-12-05）**：写作技能 `law-paper-writing` 从上游 **v1.6** 连续增量同步至 **v1.6.1**（`15a5e19`）与 **v1.7**（`f725a1f`），系统增补生成式写作痕迹清除（立场稀释语与万金油换词测试、连接词“删词检验法”、段尾新信息标准、生硬单字标点与冗余国号分寸）、核心法条关键原文入正文拆解、引注紧贴右边界与二次转引归属核验、多库资料清点与案例适用条款对应、改稿「三读—两步隔离—三查」规程、纯标准库只读初筛脚本 `scripts/ai_trace_lint.py` 及 `C13—C16`、`T1—T10` 合成评估场景（共 97 项）；保留本包 DOCX 真实脚注、实证细则、知识库溯源、多宿主适配与引注 7 分册结构。`legal-research-wiki` 与 `legal-wiki-audit-repair` 业务规则与脚本保持 v2611.13 不变，仅随包同步版本号与文件锁。详见[本版说明](docs/release-v2612.5.md)与[上游 v1.6.1 与 v1.7 整合说明](docs/upstream-integration-v2612.5.md)（此前 17 项建库与审计优化见 [2026-11 非写作更新说明](docs/nonwriting-updates-2026-11.md)）。
 
-**获取本次内容**：从 [v2611.27 Release](https://github.com/shawndeng321/legal-academic-research-skills/releases/tag/v2611.27) 下载完整技能包，或按下方安装说明使用源码。三技能机器版本统一为 `2611.27.0`；更新前备份本地修改。插件目录仍由宿主管理，更新器不会直接覆盖。历史版本与记录保留，原有 Claude Code 插件入口不再随新版分发。
+**获取本次内容**：从 [v2612.5 Release](https://github.com/shawndeng321/legal-academic-research-skills/releases/tag/v2612.5) 下载完整技能包，或按下方安装说明使用源码。三技能机器版本统一为 `2612.5.0`；更新前备份本地修改。插件目录仍由宿主管理，更新器不会直接覆盖。历史版本与记录保留，原有 Claude Code 插件入口不再随新版分发。
+
+## 2026-12 更新内容
+
+> **v2612.5（2026-12-05；机器字段 2612.5.0）**：写作技能连续增量同步至上游 **v1.6.1** 与 **v1.7**，补齐多库资料清点、案例实际适用条款对应、前注与版权页核验、生成式写作痕迹清除、核心法条原文入正文拆解、引注右边界与防二次转引错归、改稿「三读—两步隔离—三查」规程及只读初筛脚本 `ai_trace_lint.py`（兼容本包 DOCX 脚注区块），新增 C13—C16 与 T1—T10 评估场景；另两技能业务内容不变，仅同步版本与锁。详见[发布说明](docs/release-v2612.5.md)与[整合说明](docs/upstream-integration-v2612.5.md)。
 
 ## 2026-11 更新内容
 
@@ -131,7 +135,7 @@ hermes skills install shawndeng321/legal-academic-research-skills/legal-wiki-aud
 
 ### 源码安装（所有宿主）
 
-需要本地审查或获取最新源码时，从 `main` 克隆仓库，再复制完整技能目录到目标宿主的技能目录。固定版本可下载 Release 附件，或将下列克隆命令的 `--branch main` 改为 `--branch v2611.27`。
+需要本地审查或获取最新源码时，从 `main` 克隆仓库，再复制完整技能目录到目标宿主的技能目录。固定版本可下载 Release 附件，或将下列克隆命令的 `--branch main` 改为 `--branch v2612.5`。
 
 macOS / Linux：
 
@@ -341,8 +345,8 @@ legal-wiki-audit-repair/     # Wiki 审计、批量修复与复核
 bundle-release.json          # 技能包发布清单（自动更新读取）
 tools/                        # 发布清单生成与校验
 docs/README.md                # 当前用法、历史变更、来源整合与开发记录索引
-docs/release-v2611.27.md       # 当前发布范围、安装与验证说明
-docs/upstream-integration-v2611.27.md # 写作技能同步上游 v1.6 记录
+docs/release-v2612.5.md       # 当前发布范围、安装与验证说明
+docs/upstream-integration-v2612.5.md # 写作技能同步上游 v1.6.1 与 v1.7 记录
 docs/nonwriting-updates-2026-11.md  # 2026-11 非写作优化与验证边界
 docs/superpowers/             # 设计与实施记录
 tests/                        # 兼容性、脚本安全、深检/链接解析与更新器回归测试

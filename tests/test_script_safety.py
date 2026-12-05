@@ -18,6 +18,7 @@ CHECK_LINKS_SCRIPT = ROOT / "legal-research-wiki" / "scripts" / "check_wikilinks
 SYNC_SCRIPT = ROOT / "legal-wiki-audit-repair" / "scripts" / "sync_paper_case_links.py"
 INSERT_NORM_SCRIPT = ROOT / "legal-wiki-audit-repair" / "scripts" / "insert_norm_sections.py"
 DOCX_SCRIPT = ROOT / "law-paper-writing" / "scripts" / "md2docx_footnotes.py"
+AI_TRACE_SCRIPT = ROOT / "law-paper-writing" / "scripts" / "ai_trace_lint.py"
 MULTIMODAL_AUDIT_SCRIPT = (
     ROOT / "legal-wiki-audit-repair" / "scripts" / "multimodal_audit.py"
 )
@@ -394,6 +395,64 @@ class ScriptSafetyTests(unittest.TestCase):
                 any(str(f["location"]).startswith("同名")
                     for f in findings if f["rule"] == "LINK-03")
             )
+
+    def test_ai_trace_lint_is_read_only_and_flags_traces_while_masking_long_quotes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            draft = root / "draft.md"
+            sibling = root / "untouched.md"
+            draft.write_text(
+                "# 标题\n\n"
+                "值得注意的是，首先《行政处罚法》第33条规定了首违不罚规则。这一规则仅解决入口识别，具体裁量仍须另行界定。[^S01]\n\n"
+                "条约第19条规定：“被请求方法院若发现裁判尚未生效，即须裁定不予承认；但无管辖冲突的，仍应予以承认。”[^S02]\n\n"
+                "[^S01]: 《行政处罚法》第33条。\n"
+                "[^S02]: 《中华人民共和国和甲国关于民事司法协助的条约》第19条。\n",
+                encoding="utf-8",
+            )
+            sibling.write_text("do not touch\n", encoding="utf-8")
+            before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob("*")) if p.is_file()}
+
+            md_res = self.run_script(AI_TRACE_SCRIPT, draft)
+            json_res = self.run_script(AI_TRACE_SCRIPT, draft, "--json")
+
+            self.assertEqual(md_res.returncode, 0, md_res.stderr)
+            self.assertEqual(json_res.returncode, 0, json_res.stderr)
+            after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob("*")) if p.is_file()}
+            self.assertEqual(before, after)
+
+            payload = json.loads(json_res.stdout)
+            hits = payload["hits"]
+            self.assertTrue(any(h["phrase"] == "值得注意的是" for h in hits["stance_diluters"]))
+            self.assertTrue(any(h["phrase"] == "首先" for h in hits["template_connectors"]))
+            self.assertTrue(
+                any(h["kind"] == "norm_cited_early_footnote_delayed" for h in hits["citation_boundary_warnings"])
+            )
+            # Direct quote on line 5 has >=7 chars inside curly quotes, so its internal 仍/须/若/即 must not trigger dense_stiff_sentences
+            self.assertEqual(hits["dense_stiff_sentences"], [])
+            # Standard footnote definitions are excluded from body_lines
+            self.assertEqual(hits["redundant_state_laws"], [])
+
+    def test_ai_trace_lint_supports_md2docx_footnote_markers_and_trailing_section(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = Path(tmp) / "docx_draft.md"
+            draft.write_text(
+                "# 论文标题\n\n"
+                "《行政处罚法》第33条第1款明确了轻微免罚的适用要件。[脚注1]在此基础上，执法机关应逐项审查危害后果与改正时点。\n\n"
+                "## 脚注\n"
+                "[1] 参见《中华人民共和国行政处罚法》第33条；值得注意的是，此处仅为注释说明：若未及时改正，即仍须处罚。\n"
+                "[2]学界普遍认为此处省略空格亦属文末注文。\n"
+                "[脚注3] 综上所述，参见某教材第10页。\n",
+                encoding="utf-8",
+            )
+            res = self.run_script(AI_TRACE_SCRIPT, draft, "--json")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            payload = json.loads(res.stdout)
+            hits = payload["hits"]
+            self.assertEqual(hits["citation_boundary_warnings"], [])
+            self.assertEqual(hits["stance_diluters"], [])
+            self.assertEqual(hits["template_connectors"], [])
+            self.assertEqual(hits["redundant_state_laws"], [])
+            self.assertEqual(hits["dense_stiff_sentences"], [])
 
 
 if __name__ == "__main__":

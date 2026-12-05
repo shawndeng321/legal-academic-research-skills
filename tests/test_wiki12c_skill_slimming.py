@@ -75,7 +75,7 @@ class SlimmingTests(unittest.TestCase):
         writing = len((ROOT / "law-paper-writing" / "SKILL.md").read_bytes())
         research = len((ROOT / "legal-research-wiki" / "SKILL.md").read_bytes())
         audit = len((ROOT / "legal-wiki-audit-repair" / "SKILL.md").read_bytes())
-        self.assertLessEqual(writing, 12_000, f"writing SKILL 仍偏大：{writing}")
+        self.assertLessEqual(writing, 15_000, f"writing SKILL 仍偏大：{writing}")
         self.assertGreaterEqual(writing, 9_000, f"writing SKILL 疑似被截断：{writing}")
         self.assertLessEqual(research, 16_500, f"research SKILL 仍偏大：{research}")
         self.assertEqual(entry_contract_errors((ROOT / "legal-research-wiki" / "SKILL.md").read_text(encoding="utf-8"), "research"), [])

@@ -2,6 +2,14 @@
 
 本文件记录本技能的版本与变更。自 v2610.9 起，公开版本按日期 `vYYMM.D` 编号，同日迭代加尾部序号；三技能与 Bundle 机器字段同步为 `YYMM.D.N`。历史能力代际编号原样保留，论文稿件版本不受此规则约束。变更同时更新 `SKILL.md`、锁、清单与当前 README。
 
+## v2612.5（2026-12-05；机器字段 2612.5.0）
+
+- 连续增量同步 [VictorTran1023/law-paper-writing-skill](https://github.com/VictorTran1023/law-paper-writing-skill) **v1.6.1**（`15a5e1950a013e9b46bc616c7ea7f6c2e47b58fb`）与 **v1.7**（`f725a1f2e36bcc514f31b4b4e7f567318a571ebb`）；另两技能业务规则与脚本不变，仅随包同步版本号与文件锁。
+- 表达质感与去生成式痕迹（v1.7）：`legal-prose.md` 新增立场稀释词清理与万金油空心句“换词测试”、9 个高频模板连接词“删词检验法”、删纯路标过渡句与整齐对称模具、段尾收束“推论/局限/转折”三选一新信息标准、控制非引文区“仍/须/若/即”与四类高频标点密度、纯国内议题省去冗余“中华人民共和国”国号、清理防守型“本文……”自指与自评创新/6 个空泛修饰词（保留本包中文条文序数体例优先及 `citation-format-legal.md` 第70条链接）；`legal-prose-examples.md` 新增例四、例五。
+- 问题意识、规范原文拆解与引注右边界（v1.7）：`argumentation-diagnostics.md`、`citation-integrity.md`、`evidence-and-legal-validity.md`、`citation-format-legal.md`（第71条）与 `citation-audit.md` 强化四要素学术张力、综述“讲谱系与断裂点”、拦截“只列考量因素缺具体区分规则”与流行概念拼盘标题、明确重要法条须将关键原文放入正文细致拆解（不因顾虑复制比仅挂脚注或笼统转述）、规定引注标号紧贴所引法条或文献右边界（作者评价与推演移至注号之后）、严禁二次转引错归原作者、区分文献四类属性并剔除凑数文献（同步 `docx-production.md` 交付前检查，保留方法/结果章节保护与程序研究例外）。
+- 多库清点、案例条款对应与前注/版权页核验（v1.6.1）：`SKILL.md`、`obsidian-knowledge-base.md`、`argumentation-diagnostics.md`、`evidence-and-legal-validity.md`、`citation-integrity.md` 与 `empirical-case-research.md` 补齐报缺料前四类清点、双库独立检索与 `concepts/`/`queries/`/`comparisons/` 自建笔记禁挂正式脚注、四类缺口状态细分、案例实际适用条文核清（防法律拟制/特殊列举条款混借）与二级案例简表分层、学理型审阅建议改写“本文主张”及竞争解释处理、“前注 n”按实质内容展开、原书版权页版次核验（第48条链接指向 `citation-format-chinese.md`）及 DOCX 底稿版式沿用。
+- 改稿防漏规程、初筛脚本与评估场景：`workflow.md` 与 `submission-checklist.md` 固化实质改稿「三读—两步隔离—三查」；新增纯标准库只读初筛脚本 `scripts/ai_trace_lint.py`（兼容标准 Markdown 脚注及 `md2docx_footnotes.py` 的 `[脚注N]` 与文末 `## 脚注` 区块）；增补 `C13—C16` 并新增 `evals/ai-writing-trace-cases.md`（`T1—T10`，场景总数 83→97）。逐文件处置与验证边界见 [整合说明](../docs/upstream-integration-v2612.5.md)。
+
 ## v2611.27（2026-11-27；机器字段 2611.27.0）
 
 - 增量同步 [VictorTran1023/law-paper-writing-skill v1.6](https://github.com/VictorTran1023/law-paper-writing-skill/tree/9e6507aed1f55946e3186a172346f9bf45860fa6)，强化正文—原文实质忠实度逆向核验与改稿压缩防失真；另两技能业务规则与脚本不变，仅随包同步版本号与文件锁。
